@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💥 英语语法一图通（初中 + 高中核心）</title>
+  <style>
+    :root {
+      --bg: #FFFDF5;
+      --dot: #E6DEC5;
+      --ink: #1E1E2E;
+      --card: #FFFFFF;
+      --yellow: #FFD93D;
+      --coral: #FF6B6B;
+      --sky: #4D96FF;
+      --mint: #6BCB77;
+      --purple: #C77DFF;
+      --muted: #525866;
+      --border: 3px solid #1E1E2E;
+      --shadow: 5px 5px 0 #1E1E2E;
+    }
+
+    body.dark {
+      --bg: #13151F;
+      --dot: #252B42;
+      --ink: #F4F5FA;
+      --card: #1D2131;
+      --muted: #A6B0CF;
+      --border: 2.5px solid #47517A;
+      --shadow: 4px 4px 0 #08090F;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1.4px, transparent 1.4px);
+      background-size: 20px 20px;
+    }
+
+    .board {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    /* 顶部总览横幅 */
+    .hero {
+      background: var(--yellow);
+      color: #1E1E2E;
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 18px;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    body.dark .hero {
+      background: #26251C;
+      color: #F8FAFC;
+      border-color: #FFD93D;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0.88;
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 2.5px solid #1E1E2E;
+      font-size: 12px;
+      font-weight: 900;
+      background: #fff;
+      color: #1E1E2E;
+    }
+
+    .pill.g { background: var(--mint); }
+    .pill.b { background: var(--sky); color: #fff; }
+
+    .btn {
+      border: 2.5px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      background: #fff;
+      color: #1E1E2E;
+    }
+
+    /* 核心 3x2 知识图谱网格 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 16px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2px dashed var(--ink);
+      padding-bottom: 8px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 2px solid #1E1E2E;
+      color: #1E1E2E;
+      white-space: nowrap;
+    }
+
+    .t-y { background: var(--yellow); }
+    .t-g { background: var(--mint); }
+    .t-b { background: var(--sky); color: #fff; }
+    .t-r { background: var(--coral); color: #fff; }
+    .t-p { background: var(--purple); color: #fff; }
+
+    .item {
+      background: rgba(128, 128, 128, 0.08);
+      border-left: 4px solid var(--sky);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .item.y { border-left-color: #EAB308; }
+    .item.g { border-left-color: #22C55E; }
+    .item.r { border-left-color: #EF4444; }
+    .item.p { border-left-color: #A855F7; }
+
+    .item strong { font-weight: 900; }
+    .en {
+      font-family: "Consolas", "SFMono-Regular", ui-monospace, monospace;
+      font-weight: 800;
+      color: #2563EB;
+    }
+    body.dark .en { color: #7DD3FC; }
+    .bad { color: #DC2626; font-weight: 900; text-decoration: line-through; }
+    .ok { color: #16A34A; font-weight: 900; }
+    body.dark .bad { color: #FCA5A5; }
+    body.dark .ok { color: #86EFAC; }
+
+    /* 时间轴可视化 */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .tbox {
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 6px 4px;
+      font-size: 12px;
+      background: rgba(255, 217, 61, 0.16);
+    }
+
+    .tbox b { display: block; font-size: 12px; margin-bottom: 2px; }
+    .tbox span { font-size: 11px; color: var(--muted); display: block; }
+
+    /* 底部长句 3 刀拆解示范条 */
+    .footer-bar {
+      margin-top: 16px;
+      background: var(--card);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cut-demo {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.7;
+    }
+
+    .hl-1 { background: #FEF08A; color: #1E1E2E; padding: 2px 6px; border-radius: 6px; }
+    .hl-2 { background: #BFDBFE; color: #1E1E2E; padding: 2px 6px; border-radius: 6px; }
+    .hl-3 { background: #BBF7D0; color: #1E1E2E; padding: 2px 6px; border-radius: 6px; }
+    .hl-4 { background: #FECACA; color: #1E1E2E; padding: 2px 6px; border-radius: 6px; }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      body { padding: 10px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .card, .hero, .footer-bar { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <!-- 顶部横幅 -->
+    <header class="hero">
+      <div>
+        <h1>💥 英语语法一图通 · 3 小时通关记忆地图</h1>
+        <p class="hero-sub">看一眼 10 秒回忆全套骨架：不背死规则，只记高频底层逻辑</p>
+      </div>
+      <div class="badges">
+        <span class="pill g">🟢 第1段位：小学+初中 100%</span>
+        <span class="pill b">🔵 第2段位：高中核心 100%</span>
+        <button class="btn no-print" id="btn-theme">🌙 暗黑</button>
+        <button class="btn no-print" onclick="window.print()">🖨️ 存PDF/打印</button>
+      </div>
+    </header>
+
+    <!-- 6 大核心模块卡片 -->
+    <section class="grid">
+      <!-- 1. 骨架 + 修饰 + 介词 + 比较 -->
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">1. 骨架与修饰（基础4关）</h2>
+          <span class="tag t-y">🟢 底层地基</span>
+        </div>
+        <div class="item y">
+          <strong>🦴 扒外壳找骨架</strong>：先找<strong>动词</strong>，删掉能删的修饰品。<br/>
+          5套路：主谓 / 主谓宾 / 主系表 / 给某人某物 / 让某人怎样
+        </div>
+        <div class="item">
+          <strong>🏷️ 形容词 vs 副词</strong>：夸东西用形，夸动作(动词)用副。<br/>
+          特例：<span class="en">speaks well</span> · <span class="en">something cheap</span> · <span class="en">fast enough</span>
+        </div>
+        <div class="item g">
+          <strong>📍 位置三兄弟</strong>：<span class="en">in</span>(包在里面) · <span class="en">on</span>(贴在表面) · <span class="en">at</span>(地图坐标点)
+        </div>
+        <div class="item r">
+          <strong>⚖️ 比较级避坑</strong>：同类比同类（<span class="en">than yours</span> 不是 <span class="bad">than you</span>）；<span class="en">perfect</span> 不能加 more。
+        </div>
+      </article>
+
+      <!-- 2. 时态 5 件时间衣服 -->
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">2. 时态：给动词换时间衣服</h2>
+          <span class="tag t-g">🟢+🔵 时间轴</span>
+        </div>
+        <div class="timeline">
+          <div class="tbox">
+            <b>⬅️ 过去</b>
+            <span class="en">played / went</span>
+            <span>昨天发生了</span>
+          </div>
+          <div class="tbox">
+            <b>📍 现在习惯</b>
+            <span class="en">play / plays</span>
+            <span>单数第三人+s</span>
+          </div>
+          <div class="tbox">
+            <b>➡️ 将来</b>
+            <span class="en">will + 原形</span>
+            <span>明天打算干</span>
+          </div>
+          <div class="tbox">
+            <b>⏳ 当时正在</b>
+            <span class="en">was/were+ing</span>
+            <span>过去某刻正在</span>
+          </div>
+          <div class="tbox">
+            <b>⚡ 此刻正在</b>
+            <span class="en">am/is/are+ing</span>
+            <span>现在正发生</span>
+          </div>
+          <div class="tbox">
+            <b>✅ 已经/曾经</b>
+            <span class="en">have/has+过分</span>
+            <span>结果留到现在</span>
+          </div>
+        </div>
+        <div class="item g">
+          <strong>一句话分清</strong>：有具体过去时间(<span class="en">yesterday</span>)用过去式；只说“已经做完/曾经干过”用 <span class="en">have/has done</span>！
+        </div>
+      </article>
+
+      <!-- 3. 保镖原则：否定与提问 -->
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">3. 保镖原则（否定 &amp; 提问）</h2>
+          <span class="tag t-b">🟢 聊天必用</span>
+        </div>
+        <div class="item">
+          <strong>🛡️ 自带保镖</strong>：<span class="en">am/is/are/was/were/will/can/have</span><br/>
+          • 说“不”：后直接加 <span class="en">not</span>（<span class="en">She isn't happy.</span>）<br/>
+          • 提问：直接拎句首（<span class="en">Are you busy?</span>）
+        </div>
+        <div class="item r">
+          <strong>⚡ 临时保镖（吸星大法）</strong>：只有普通动词时请 <span class="en">do / does / did</span>，<strong>后面动词立刻变原形！</strong><br/>
+          <span class="en">He doesn't like...</span> · <span class="en">Did you go...?</span>
+        </div>
+        <div class="item y">
+          <strong>❓ 万能提问</strong>：疑问词贴在提问句最前面！<br/>
+          <span class="en">What / Where / When / Why / How</span> + <span class="en">did you go?</span>
+        </div>
+      </article>
+
+      <!-- 4. 语气神词 + 被动 + 地道起手式 -->
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">4. 语气神词 &amp; 被动 &amp; 起手式</h2>
+          <span class="tag t-p">🟢+🔵 地道升级</span>
+        </div>
+        <div class="item p">
+          <strong>👑 4 个语气神词（后永接原形！）</strong>：<br/>
+          <span class="en">can</span>(能) · <span class="en">could</span>(礼貌请) · <span class="en">should</span>(应该) · <span class="en">must</span>(必须)
+        </div>
+        <div class="item">
+          <strong>🔄 被动语态（“被……”）</strong>：<span class="en">be + 过去分词</span><br/>
+          <span class="en">The bug was fixed yesterday.</span>（昨天被修好了）
+        </div>
+        <div class="item g">
+          <strong>🌍 某地有某物</strong>：用 <span class="en">There is / There are</span>（不用 <span class="bad">has</span>）<br/>
+          <strong>💡 评价做某事</strong>：<span class="en">It is + 形容词 + to do</span>
+        </div>
+      </article>
+
+      <!-- 5. 拼长句胶水 + 非谓语 + 虚拟假设 -->
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">5. 短句拼长句 &amp; 高中核心</h2>
+          <span class="tag t-b">🔵 高中必杀技</span>
+        </div>
+        <div class="item y">
+          <strong>🧪 3 种句子胶水</strong>：<br/>
+          • 逻辑：<span class="en">because/so</span> 二选一，<span class="en">although/but</span> 二选一<br/>
+          • 想法：<span class="en">I think (that) + 整句话</span><br/>
+          • 挂长标签：<span class="en">who</span>(人) / <span class="en">which·that</span>(物) 放名词后
+        </div>
+        <div class="item p">
+          <strong>🐯 一山不容二虎（第 2 个动词变小弟）</strong>：<br/>
+          • <span class="en">to do</span>（未干/目的）：<span class="en">want / plan / need to do</span><br/>
+          • <span class="en">doing</span>（习惯/主语）：<span class="en">practice / finish doing</span> · <span class="en">Learning is fun</span>
+        </div>
+        <div class="item g">
+          <strong>🌈 虚拟假设神句</strong>：<span class="en">If I were you, I would + 原形</span>
+        </div>
+      </article>
+
+      <!-- 6. 你的专属 3 条避坑小抄 -->
+      <article class="card" style="border-color: var(--coral);">
+        <div class="card-head">
+          <h2 class="card-title">6. 你的专属实战避坑小抄</h2>
+          <span class="tag t-r">🚨 开口必看</span>
+        </div>
+        <div class="item r">
+          <strong>坑 1：am/is/are 后绝不直接接动词原形</strong><br/>
+          <span class="bad">I'm not eat dinner</span> → <span class="ok">I haven't eaten yet</span> / <span class="ok">I didn't eat</span>
+        </div>
+        <div class="item r">
+          <strong>坑 2：would / will / can / must 后不加 to</strong><br/>
+          <span class="bad">I would to travel</span> → <span class="ok">I would travel</span>
+        </div>
+        <div class="item r">
+          <strong>坑 3：两个普通动词不能直接挨着</strong><br/>
+          <span class="bad">I like eat</span> / <span class="bad">want see</span> → <span class="ok">like eating</span> / <span class="ok">want to see</span>
+        </div>
+        <div class="item g">
+          <strong>📌 口语逗号不连两句</strong>：两句中间顺手加 <span class="en">so / and / but</span>！
+        </div>
+      </article>
+    </section>
+
+    <!-- 底部：长难句 3 刀外科手术示范 -->
+    <footer class="footer-bar">
+      <div class="cut-demo">
+        <strong>🔪 拆任何英文长难句的 3 刀法：</strong>
+        <span class="hl-1">① 找 because/if/but 拦腰砍半</span> →
+        <span class="hl-2">② 见 who/which/that 画括号当长标签</span> →
+        <span class="hl-3">③ 每段找老大动词看时间</span><br/>
+        <strong>实战例句：</strong>
+        <span class="hl-1">She told me that</span>
+        <span class="hl-3">the phone</span>
+        <span class="hl-2">[which I bought yesterday]</span>
+        <span class="hl-4">was made in China.</span>
+        （她告诉我[我昨天买的]那部手机是在中国生产的）
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const btn = document.getElementById('btn-theme');
+    btn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      btn.textContent = document.body.classList.contains('dark') ? '☀️ 亮色' : '🌙 暗黑';
+    });
+  </script>
+</body>
+</html>

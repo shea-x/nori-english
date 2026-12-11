@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nori-english-app",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-11",
+  "account_id": "7aa3d452cca7b24ecaffc93f1391a40a",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "PROGRESS_KV",
+      "id": "89c7f01f4c3e402fad85ae151fa616f2"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

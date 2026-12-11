@@ -1,0 +1,5 @@
+.netlify/
+.mini-widget-profile/
+node_modules/
+storage/
+trigger-reminder.ps1
