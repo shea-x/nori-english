@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="海苔英语" />
+  <meta name="theme-color" content="#FDF7EC" />
+  <title>海苔英语成长记 · Nori English</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部品牌栏 + 三等宽导航（完全移除固定底栏） -->
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="brand-left">
+        <img src="assets/otter-avatar.png" alt="小海獭头像" class="brand-avatar" />
+        <h1 class="brand-name">海苔英语</h1>
+        <span class="brand-sub-desktop">成长记 · Nori English</span>
+      </div>
+      <button type="button" class="member-trigger" id="btn-open-users" aria-label="切换家庭成员">
+        <img src="assets/avatar-dad.png" alt="当前成员头像" class="member-avatar" id="cur-user-avatar" />
+        <span id="cur-user-name">海苔爸爸</span>
+        <span class="member-caret">▼</span>
+      </button>
+    </div>
+
+    <!-- 成人 3 等宽导航：今天 / 练习 / 故事 -->
+    <nav class="top-nav" id="adult-top-nav" aria-label="主导航">
+      <button type="button" class="top-nav-btn active" data-main-tab="today">
+        <span>今天</span>
+        <svg class="tab-brush" viewBox="0 0 64 10" fill="none" aria-hidden="true">
+          <path d="M4 6.5C18 4.2 44 3.5 60 5.6" stroke="#057751" stroke-width="4.6" stroke-linecap="round" />
+          <path d="M12 7.8C26 6.4 42 6.0 54 6.9" stroke="#1E966C" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+        </svg>
+      </button>
+      <button type="button" class="top-nav-btn" data-main-tab="practice">
+        <span>练习</span>
+        <svg class="tab-brush" viewBox="0 0 64 10" fill="none" aria-hidden="true">
+          <path d="M4 6.5C18 4.2 44 3.5 60 5.6" stroke="#057751" stroke-width="4.6" stroke-linecap="round" />
+          <path d="M12 7.8C26 6.4 42 6.0 54 6.9" stroke="#1E966C" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+        </svg>
+      </button>
+      <button type="button" class="top-nav-btn" data-main-tab="stories">
+        <span>故事</span>
+        <svg class="tab-brush" viewBox="0 0 64 10" fill="none" aria-hidden="true">
+          <path d="M4 6.5C18 4.2 44 3.5 60 5.6" stroke="#057751" stroke-width="4.6" stroke-linecap="round" />
+          <path d="M12 7.8C26 6.4 42 6.0 54 6.9" stroke="#1E966C" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- 幼儿 3 等宽导航：绘本 / 游戏 / 开口 -->
+    <nav class="top-nav" id="kids-top-nav" style="display:none;" aria-label="宝宝主导航">
+      <button type="button" class="top-nav-btn active" data-kids-tab="books">
+        <span>绘本</span>
+        <svg class="tab-brush" viewBox="0 0 64 10" fill="none" aria-hidden="true">
+          <path d="M4 6.5C18 4.2 44 3.5 60 5.6" stroke="#0D8055" stroke-width="4.6" stroke-linecap="round" />
+        </svg>
+      </button>
+      <button type="button" class="top-nav-btn" data-kids-tab="games">
+        <span>游戏</span>
+        <svg class="tab-brush" viewBox="0 0 64 10" fill="none" aria-hidden="true">
+          <path d="M4 6.5C18 4.2 44 3.5 60 5.6" stroke="#0D8055" stroke-width="4.6" stroke-linecap="round" />
+        </svg>
+      </button>
+      <button type="button" class="top-nav-btn" data-kids-tab="speak">
+        <span>开口</span>
+        <svg class="tab-brush" viewBox="0 0 64 10" fill="none" aria-hidden="true">
+          <path d="M4 6.5C18 4.2 44 3.5 60 5.6" stroke="#0D8055" stroke-width="4.6" stroke-linecap="round" />
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== 成人工作区 ==================== -->
+    <div id="adult-workspace">
+      <!-- 1. 今天（严格按 A 版参考图构图） -->
+      <section id="panel-today" class="panel active">
+        <div class="home-layout-grid">
+          <div class="home-hero-band">
+            <img src="assets/hero-dad.png" alt="蓝色海面与家庭成员小海獭、something 和 new 词卡及橘色铅笔" class="home-hero-img" id="home-hero-img" />
+          </div>
+
+          <div class="today-task-section">
+            <p class="today-progress-line" id="today-progress-line">今日练习 · 已完成 0/3 项</p>
+            <h2 class="today-task-heading" id="today-task-heading">还差 5 个单词</h2>
+            <button type="button" class="cta-primary-pill" id="btn-today-cta">开始练习</button>
+          </div>
+        </div>
+
+        <div class="free-practice-section">
+          <h2 class="section-heading">自由练习</h2>
+          <div class="free-grid">
+            <button type="button" class="free-item" id="free-go-words">
+              <img src="assets/icon-words.png" alt="单词词卡插画" class="free-item-img" />
+              <span class="free-item-label">单词</span>
+            </button>
+            <button type="button" class="free-item" id="free-go-stories">
+              <img src="assets/icon-story.png" alt="橘色绘本插画" class="free-item-img" />
+              <span class="free-item-label">故事</span>
+            </button>
+            <button type="button" class="free-item" id="free-go-speak">
+              <img src="assets/icon-speak.png" alt="蓝色麦克风插画" class="free-item-img" />
+              <span class="free-item-label">开口</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 首屏下方的次级实用区（默认折叠收起，首页一屏聚焦不臃肿，点开即用） -->
+        <details class="home-more-drawer" id="home-more-drawer">
+          <summary class="home-more-summary">
+            <span>今日复习队列 · 打卡与学习报告</span>
+            <span class="tag-pill warn" id="review-queue-summary">到期旧词 0 · 待学新词 2090</span>
+          </summary>
+          <div class="home-secondary">
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-head">
+                <h3 class="card-title">今日复习</h3>
+              </div>
+              <div id="review-preview-list" class="mb-12"></div>
+              <div class="flex-row" id="review-action-row">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-review-due">复习到期旧词</button>
+                <button type="button" class="btn btn-soft btn-sm" id="btn-review-new">学习待学新词</button>
+                <button type="button" class="btn btn-sm" id="btn-review-all">查看全部词库</button>
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-head">
+                <h3 class="card-title" id="member-greeting-title">海苔爸爸 · 学习记录</h3>
+                <span class="tag-pill ok" id="home-stats-pill">连续 0 天 · 0 积分</span>
+              </div>
+              <div class="text-muted mb-12" id="today-detail-line">单词 0/5 · 语法 0/2 · 开口 0/2</div>
+              <div class="flex-row">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-checkin">今日打卡</button>
+                <button type="button" class="btn btn-soft btn-sm" id="btn-go-us-travel">✈️ 美国旅游8大对话</button>
+                <button type="button" class="btn btn-sm" id="btn-copy-report">复制学习报告</button>
+                <button type="button" class="btn btn-sm" id="btn-open-settings">设置与提醒</button>
+                <a class="btn btn-soft btn-sm" href="learn/index.html?mode=adult" style="text-decoration:none;">成人生活8单元</a>
+              </div>
+              <div class="week-strip" id="week-strip"></div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 2. 练习（汇总所有练习模块：单词/语法/快速反应/常用句/开口） -->
+      <section id="panel-practice" class="panel">
+        <div class="sub-nav sub-nav-grid5" id="practice-sub-nav" aria-label="练习分类">
+          <button type="button" class="sub-nav-btn active" data-sub="words">单词</button>
+          <button type="button" class="sub-nav-btn" data-sub="grammar">语法</button>
+          <button type="button" class="sub-nav-btn" data-sub="reflex">反应</button>
+          <button type="button" class="sub-nav-btn" data-sub="sentences">句型</button>
+          <button type="button" class="sub-nav-btn" data-sub="speak">开口</button>
+        </div>
+
+        <!-- 2.1 单词与默写（一屏直达：模式/词书/队列收纳进顶栏「词书与筛选」弹窗） -->
+        <div id="subpanel-words" class="subpanel">
+          <div class="subpage-header">
+            <button type="button" class="subpage-back-btn" data-back-home aria-label="返回首页">
+              <span class="back-chevron">‹</span>
+              <span class="subpage-title">单词</span>
+            </button>
+            <div class="flex-row" style="gap:8px;">
+              <button type="button" class="btn btn-soft btn-sm" id="btn-open-wordbook">📚 词书 · 模式 ▾</button>
+              <span class="subpage-counter" id="word-counter">1 / 2090</span>
+            </div>
+          </div>
+          <div class="subpage-progress-track">
+            <div class="subpage-progress-fill" id="word-progress-fill" style="width:10%;"></div>
+          </div>
+          <span id="word-queue-title" class="sr-only">全部词库</span>
+
+          <!-- 闪卡视图 -->
+          <div id="word-flashcard-view">
+            <div class="paper-flashcard-wrap">
+              <div class="word-peek-banner">
+                <img src="assets/scene-word-dad.png" alt="角色插画" class="word-peek-img" id="word-persona-img" />
+              </div>
+              <div class="paper-flashcard" id="word-card">
+                <div class="word-meta-row">
+                  <span class="tag-pill ok" id="word-stage">待学新词</span>
+                </div>
+                <div class="word-prop-wrap" id="word-prop-wrap">
+                  <img src="assets/prop-coffee.png" alt="单词配图" class="word-prop-img" id="word-prop-img" />
+                </div>
+                <h3 class="word-big" id="word-text">coffee</h3>
+                <svg class="hand-underline hand-underline-orange" viewBox="0 0 180 12" fill="none" aria-hidden="true">
+                  <path d="M6 8C48 4.2 128 3.6 174 6.5" stroke="#E87A24" stroke-width="5.5" stroke-linecap="round" />
+                </svg>
+                <div class="word-phonetic-row">
+                  <span class="phonetic" id="word-phonetic">/ˈkɒfi/</span>
+                  <button type="button" class="pill-audio-btn" id="btn-speak-word">🔊 听发音</button>
+                  <button type="button" class="pill-audio-btn pill-rec-btn" id="btn-shadow-word">🎙️ 跟读</button>
+                </div>
+
+                <button type="button" class="btn btn-soft btn-sm mt-8" id="btn-toggle-meaning">查看释义与例句</button>
+
+                <div id="word-detail" class="word-detail-box" style="display:none;">
+                  <div class="meaning-paper-badge">
+                    <span class="burst-ticks" aria-hidden="true"></span>
+                    <span class="meaning-paper-text" id="word-meaning">咖啡</span>
+                    <span class="burst-ticks burst-right" aria-hidden="true"></span>
+                  </div>
+                  <p class="word-example-en" id="word-example">I like coffee.</p>
+                  <div class="word-example-line" aria-hidden="true"></div>
+                  <p class="text-muted word-example-cn" id="word-example-cn"></p>
+                  <div class="story-grammar-note" id="word-tip"></div>
+                  <div class="mt-8 flex-row" style="justify-content:center;">
+                    <button type="button" class="btn btn-sm" id="btn-speak-example">🔊 听例句</button>
+                    <button type="button" class="btn btn-soft btn-sm" id="btn-shadow-example">🎙️ 跟读例句</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="remember-prompt" id="word-remember-prompt">
+              <span class="burst-ticks" aria-hidden="true"></span>
+              <span>这个词记住了吗？</span>
+              <span class="burst-ticks burst-right" aria-hidden="true"></span>
+            </div>
+            <div class="word-rate-grid" id="word-rate-row">
+              <button type="button" class="rate-pill-btn" data-rate="forgot">忘了</button>
+              <button type="button" class="rate-pill-btn" data-rate="fuzzy">模糊</button>
+              <button type="button" class="rate-pill-btn rate-pill-primary" data-rate="know">牢记</button>
+            </div>
+          </div>
+
+          <!-- 默写视图 -->
+          <div id="word-dictation-view" style="display:none;">
+            <div class="paper-card-box">
+              <span class="tag-pill">看中文或听发音，拼写英文单词</span>
+              <div class="meaning-paper-badge mt-8"><span class="meaning-paper-text" id="dict-meaning">咖啡</span></div>
+              <div class="text-muted" id="dict-tip"></div>
+              <div class="flex-row">
+                <button type="button" class="pill-audio-btn" id="btn-dict-speak">🔊 听发音</button>
+                <button type="button" class="btn btn-sm" id="btn-dict-hint">首字母提示</button>
+              </div>
+              <input type="text" id="dict-input" class="input-field" placeholder="输入英文单词..." autocomplete="off" />
+              <div class="flex-row">
+                <button type="button" class="btn btn-primary" id="btn-dict-check">检查拼写</button>
+                <button type="button" class="btn" id="btn-dict-next">下一题</button>
+              </div>
+              <div id="dict-feedback" style="font-weight:700; min-height:22px;"></div>
+            </div>
+          </div>
+
+          <!-- 消消乐视图 -->
+          <div id="word-match-view" style="display:none;">
+            <div class="paper-card-box">
+              <div class="flex-row" style="justify-content:space-between; width:100%;">
+                <span class="tag-pill warn" id="match-timer">30 秒</span>
+                <span class="tag-pill ok" id="match-score">得分 0</span>
+                <span class="tag-pill" id="match-best">最高 0</span>
+              </div>
+              <div class="match-grid" id="match-grid"></div>
+              <div class="flex-row mt-12">
+                <button type="button" class="btn btn-primary" id="btn-match-restart">重新开始</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 剧情填空视图 -->
+          <div id="word-story-view" style="display:none;">
+            <div class="paper-card-box">
+              <h3 style="font-size:20px; font-weight:700; margin:4px 0;" id="story-en"></h3>
+              <p class="text-muted" style="margin:0 0 8px;" id="story-cn"></p>
+              <div id="story-options" style="width:100%; max-width:480px; text-align:left;"></div>
+              <div id="story-feedback" style="font-weight:600; min-height:24px;"></div>
+              <div class="flex-row mt-12">
+                <button type="button" class="btn btn-sm" id="btn-story-speak">🔊 朗读完整句</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-story-next">下一题</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.2 语法检测与漫画语法（按 02-语法-妈妈.png 剪纸风改版） -->
+        <div id="subpanel-grammar" class="subpanel" style="display:none;">
+          <div class="subpage-header">
+            <button type="button" class="subpage-back-btn" data-back-home aria-label="返回首页">
+              <span class="back-chevron">‹</span>
+              <span class="subpage-title">语法检测</span>
+            </button>
+            <span class="subpage-counter" id="quiz-score">1 / 7</span>
+          </div>
+          <div class="subpage-progress-track">
+            <div class="subpage-progress-fill" id="quiz-progress-fill" style="width:14%;"></div>
+          </div>
+
+          <div class="scene-banner-band">
+            <img src="assets/scene-grammar-mom.png" alt="语法检测角色场景" class="scene-banner-img" id="grammar-persona-img" />
+          </div>
+
+          <div id="quiz-box" class="grammar-stage"></div>
+
+          <div class="card mt-16">
+            <div class="card-head">
+              <h2 class="card-title">基础语法 5 关</h2>
+              <a class="btn btn-sm" href="cheatsheet.html" target="_blank" style="text-decoration:none;">打开一图速查</a>
+            </div>
+            <div id="grammar-list"></div>
+          </div>
+        </div>
+
+        <!-- 2.3 5秒快速反应 -->
+        <div id="subpanel-reflex" class="subpanel" style="display:none;">
+          <div class="subpage-header">
+            <button type="button" class="subpage-back-btn" data-back-home aria-label="返回首页">
+              <span class="back-chevron">‹</span>
+              <span class="subpage-title">5 秒快速反应</span>
+            </button>
+            <span class="tag-pill ok" id="reflex-combo">连对 0 题</span>
+          </div>
+          <div class="card">
+            <div class="stage-box">
+              <div class="tag-pill" id="reflex-scene-tag">日常场景</div>
+              <h3 style="font-size:22px; font-weight:700; margin:6px 0 2px;" id="reflex-prompt-en">Hey! How's it going?</h3>
+              <div class="text-muted" id="reflex-prompt-cn" style="display:none;"></div>
+              <div class="flex-row">
+                <button type="button" class="btn btn-soft btn-sm" id="btn-reflex-play">正常听</button>
+                <button type="button" class="btn btn-sm" id="btn-reflex-slow">慢速听</button>
+                <button type="button" class="btn btn-sm" id="btn-reflex-peek">看中文</button>
+              </div>
+              <div class="timer-bar-wrap"><div class="timer-bar-fill" id="reflex-timer-bar"></div></div>
+              <div id="reflex-options" style="width:100%; max-width:520px; text-align:left;"></div>
+              <div id="reflex-feedback" style="font-weight:600; min-height:22px;"></div>
+              <div class="flex-row mt-12">
+                <button type="button" class="btn btn-primary" id="btn-reflex-next">下一题</button>
+                <button type="button" class="btn" id="btn-reflex-shadow">听正确回答</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.4 常用句子与默写 -->
+        <div id="subpanel-sentences" class="subpanel" style="display:none;">
+          <div class="subpage-header">
+            <button type="button" class="subpage-back-btn" data-back-home aria-label="返回首页">
+              <span class="back-chevron">‹</span>
+              <span class="subpage-title">常用句子</span>
+            </button>
+            <button type="button" class="btn btn-soft btn-sm" id="btn-new-sent-dict">换一句</button>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">句子默写</h2>
+            </div>
+            <p style="font-weight:700; font-size:17px; margin:0 0 6px;" id="sent-dict-cn"></p>
+            <p class="text-muted" style="margin:0 0 12px;" id="sent-dict-hint"></p>
+            <div class="flex-row">
+              <input type="text" id="sent-dict-input" class="input-field" placeholder="输入英文句子..." />
+              <button type="button" class="btn btn-soft" id="btn-sent-dict-speak">听一遍</button>
+              <button type="button" class="btn btn-primary" id="btn-sent-dict-check">检查</button>
+            </div>
+            <div id="sent-dict-feedback" class="mt-12" style="font-weight:700;"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">10 组日常高频句型</h2>
+            </div>
+            <div id="sentence-list"></div>
+          </div>
+        </div>
+
+        <!-- 2.5 开口陪练（按 04-口语-爸爸.png 剪纸风改版 + 真实录音生命周期 + 情景对话保留） -->
+        <div id="subpanel-speak" class="subpanel" style="display:none;">
+          <div class="subpage-header">
+            <button type="button" class="subpage-back-btn" data-back-home aria-label="返回首页">
+              <span class="back-chevron">‹</span>
+              <span class="subpage-title">开口陪练</span>
+            </button>
+            <span class="subpage-counter" id="speak-counter">1 / 2</span>
+          </div>
+          <div class="subpage-progress-track">
+            <div class="subpage-progress-fill" id="speak-progress-fill" style="width:50%;"></div>
+          </div>
+
+          <div class="scene-banner-band">
+            <img src="assets/scene-speak-dad.png" alt="开口陪练角色与蓝色麦克风插画" class="scene-banner-img" id="speak-persona-img" />
+          </div>
+
+          <div class="speak-hero-stage">
+            <div class="speak-scene-heading">
+              <h3 class="speak-scene-title" id="speak-scene-title">街头打招呼</h3>
+              <span class="burst-ticks burst-right" aria-hidden="true"></span>
+            </div>
+            <svg class="hand-underline" viewBox="0 0 180 12" fill="none" aria-hidden="true">
+              <path d="M8 8C52 4.5 124 4.2 172 6.8" stroke="#057751" stroke-width="5.2" stroke-linecap="round" />
+            </svg>
+
+            <div class="speak-prompt-card">
+              <div class="speak-prompt-en" id="speak-target-en">Hey! How's it going?</div>
+              <svg class="hand-underline hand-underline-orange speak-prompt-line" viewBox="0 0 140 12" fill="none" aria-hidden="true">
+                <path d="M4 8.5C44 5 96 4.4 136 6.2" stroke="#E87A24" stroke-width="5.2" stroke-linecap="round" />
+              </svg>
+              <div class="text-muted" id="speak-target-cn" style="margin-top:6px;">嘿！最近怎么样？</div>
+            </div>
+
+            <div class="speak-follow-row">
+              <span class="speak-follow-label">跟着读一遍</span>
+              <button type="button" class="pill-audio-btn" id="btn-speak-demo">🔊 听示范</button>
+            </div>
+
+            <!-- 真实录音状态与波形区 -->
+            <div class="rec-status-card" id="rec-status-card">
+              <div class="rec-status-head">
+                <span class="rec-dot" id="rec-dot"></span>
+                <span class="rec-state-text" id="rec-state-text">准备录音</span>
+                <span class="rec-divider">|</span>
+                <span class="rec-timer" id="rec-timer">00:00</span>
+              </div>
+              <div class="rec-waveform" id="rec-waveform" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="rec-extra-actions" id="rec-extra-actions" style="display:none;">
+                <button type="button" class="btn btn-soft btn-sm" id="btn-rec-play">▶ 回放录音</button>
+                <button type="button" class="btn btn-sm" id="btn-rec-retry">重新录音</button>
+                <button type="button" class="btn btn-sm" id="btn-speak-next-line">下一句</button>
+              </div>
+              <p class="rec-hint-msg" id="rec-hint-msg"></p>
+            </div>
+
+            <button type="button" class="cta-primary-pill" id="btn-rec-toggle">开始录音</button>
+          </div>
+
+          <!-- 多轮实战情景对话（含美国旅游 8 大深度场景 + 职场/日常场景） -->
+          <div class="card mt-16">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">✈️ 多轮情景对话实战</h2>
+                <div class="text-muted" id="scenario-turn-badge" style="margin-top:2px;">第 1 / 6 轮 · 真实问答推进</div>
+              </div>
+              <button type="button" class="btn btn-sm" id="btn-scenario-restart">重演本场</button>
+            </div>
+            <div class="sub-nav" id="scenario-tabs" style="margin-bottom:8px;"></div>
+            <div class="story-grammar-note mb-12" id="scenario-culture-tip" style="display:block; padding:8px 12px; line-height:1.5;"></div>
+            <div class="chat-box" id="chat-box"></div>
+            <div class="scenario-note-bar" id="scenario-turn-note"></div>
+            <div class="hint-chips" id="hint-chips"></div>
+            <div class="flex-row">
+              <button type="button" class="btn btn-soft" id="btn-mic">语音识别</button>
+              <input type="text" id="chat-input" class="input-field" placeholder="点击上方地道回答，或自己输入英文..." />
+              <button type="button" class="btn btn-primary" id="btn-chat-send">发送</button>
+            </div>
+            <p class="text-muted mt-12" id="mic-status"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 故事（按 03-故事-妈妈.png 剪纸风改版 + 断点续学 + 选篇 + 导入文章） -->
+      <section id="panel-stories" class="panel">
+        <div class="subpage-header">
+          <button type="button" class="subpage-back-btn" data-back-home aria-label="返回首页">
+            <span class="back-chevron">‹</span>
+            <span class="subpage-title">故事精读</span>
+          </button>
+          <span class="day-pill" id="story-day-pill">Day 1</span>
+        </div>
+        <div class="story-step-dots" id="story-step-dots" aria-label="故事阅读进度"></div>
+
+        <div class="compact-toolbar">
+          <span class="tag-pill ok" id="article-progress-badge">已完成 0 / 30</span>
+          <div class="flex-row" style="gap:6px;">
+            <button type="button" class="btn btn-soft btn-sm" id="btn-open-picker">选篇</button>
+            <button type="button" class="btn btn-sm" id="btn-open-import">导入文章</button>
+            <button type="button" class="btn btn-sm" id="btn-toggle-cn">中文</button>
+            <button type="button" class="btn btn-sm" id="btn-toggle-skeleton">解析</button>
+          </div>
+        </div>
+
+        <!-- 家庭英语六课样板入口：《爸爸的眼镜去哪了？》 -->
+        <div class="family-course-card" id="family-course-card-adult">
+          <img src="family-week/media/1-1.webp" alt="《爸爸的眼镜去哪了？》第1幕封面" class="family-course-cover" />
+          <div class="family-course-body">
+            <div class="flex-row" style="justify-content:space-between; gap:6px;">
+              <span class="tag-pill ok">家庭互动课 · 6 课</span>
+              <span class="text-muted" style="font-size:12px;">Where Are Dad’s Glasses?</span>
+            </div>
+            <h3 class="family-course-title">《爸爸的眼镜去哪了？》</h3>
+            <p class="family-course-desc">爸爸正要讲故事，伸手一摸，鼻梁上空空的。你能帮他找找吗？</p>
+            <div class="flex-row" style="gap:8px; margin-top:10px;">
+              <a href="family-week/index.html#lesson-1" class="btn btn-primary btn-sm" id="btn-fw-glasses-adult" style="text-decoration:none;">帮爸爸找眼镜</a>
+              <a href="family-week/index.html" class="btn btn-soft btn-sm" style="text-decoration:none;">全部 6 节家庭课</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="article-content"></div>
+      </section>
+    </div><!-- /#adult-workspace -->
+
+    <!-- ==================== 宝宝（小海苔 3-4岁）工作区 ==================== -->
+    <div id="kids-workspace" style="display:none;">
+      <!-- 护眼时间监督栏 -->
+      <div class="kids-timer-bar">
+        <div class="flex-row">
+          <span style="font-weight:700; font-size:14px;">护眼倒计时</span>
+          <span class="tag-pill ok" id="kids-timer-display">10:00</span>
+        </div>
+        <div class="flex-row">
+          <button type="button" class="btn btn-sm" data-ktimer="5">5分钟</button>
+          <button type="button" class="btn btn-sm" data-ktimer="10">10分钟</button>
+          <button type="button" class="btn btn-sm" id="btn-ktimer-toggle">暂停</button>
+        </div>
+      </div>
+
+      <!-- 宝宝 1：绘本 + 打卡贴纸 -->
+      <section id="kpanel-books" class="panel active">
+<a class="btn btn-soft" style="display:inline-flex;margin:12px 0" href="learn/index.html?mode=kids">宝宝开口说 · 录音与家长评价</a>
+        <div class="home-hero-band" style="margin-bottom:14px;">
+          <img src="assets/hero-baby.png" alt="海苔宝宝在海边学习英语" class="home-hero-img" id="kids-hero-img" />
+        </div>
+
+        <div class="family-course-card" id="family-course-card-kids">
+          <img src="family-week/media/1-1.webp" alt="《爸爸的眼镜去哪了？》第1幕封面" class="family-course-cover" />
+          <div class="family-course-body">
+            <span class="tag-pill ok">海苔一家的一周 · 6 课互动绘本</span>
+            <h3 class="family-course-title">《爸爸的眼镜去哪了？》</h3>
+            <p class="family-course-desc">爸爸正要讲故事，伸手一摸，鼻梁上空空的。你能帮他找找吗？</p>
+            <div class="flex-row" style="gap:8px; margin-top:10px;">
+              <a href="family-week/index.html#lesson-1" class="btn btn-primary btn-sm" id="btn-fw-glasses-kids" style="text-decoration:none;">帮爸爸找眼镜</a>
+              <a href="family-week/index.html" class="btn btn-soft btn-sm" style="text-decoration:none;">全部 6 节家庭课</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">小海苔今日成长</h2>
+            <span class="tag-pill ok" id="kids-sticker-count">贴纸 0 / 24</span>
+          </div>
+          <p class="text-muted" id="kids-checkin-msg" style="margin-top:0;">每天点一点、听一听，收集可爱小贴纸。</p>
+          <div class="flex-row mb-12">
+            <button type="button" class="btn btn-primary" id="btn-kids-checkin">今日打卡领星星</button>
+          </div>
+          <div class="sticker-grid" id="kids-sticker-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">剑桥主题绘本</h2>
+            <span class="tag-pill ok" id="kids-heard-badge">0 / 60</span>
+          </div>
+          <div class="sub-nav" id="kids-cat-tabs"></div>
+          <div class="kids-grid" id="kids-card-grid"></div>
+        </div>
+      </section>
+
+      <!-- 宝宝 2：3 款趣味互动游戏 -->
+      <section id="kpanel-games" class="panel">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">宝宝英语小游戏</h2>
+            <div class="flex-row">
+              <button type="button" class="btn btn-primary btn-sm" data-kgame="find">听音找图</button>
+              <button type="button" class="btn btn-sm" data-kgame="memory">翻牌配对</button>
+              <button type="button" class="btn btn-sm" data-kgame="color">颜色挑战</button>
+            </div>
+          </div>
+
+          <!-- 游戏 A：听音找图 -->
+          <div id="kgame-find" class="stage-box">
+            <div id="kids-game-prompt" style="font-size:20px; font-weight:700;">Where is ... ?</div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-kids-play-q">再听一遍</button>
+            <div class="kids-grid" style="width:100%; max-width:480px;" id="kids-game-grid"></div>
+            <div id="kids-game-feedback" style="font-weight:700; min-height:24px;"></div>
+          </div>
+
+          <!-- 游戏 B：翻牌记忆配对 -->
+          <div id="kgame-memory" class="stage-box" style="display:none;">
+            <div class="text-muted">翻开两张一样的卡片就能配对成功，翻开会自动读英文！</div>
+            <div class="memory-grid" id="kids-memory-grid"></div>
+            <div id="kids-memory-feedback" style="font-weight:700; min-height:24px;"></div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-kids-memory-reset">再来一局</button>
+          </div>
+
+          <!-- 游戏 C：颜色大挑战 -->
+          <div id="kgame-color" class="stage-box" style="display:none;">
+            <div id="kids-color-prompt" style="font-size:20px; font-weight:700;">Find something RED!</div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-kids-color-play">再听一遍</button>
+            <div class="kids-grid" style="width:100%; max-width:480px;" id="kids-color-grid"></div>
+            <div id="kids-color-feedback" style="font-weight:700; min-height:24px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 宝宝 3：剑桥 TPR 亲子开口 -->
+      <section id="kpanel-speak" class="panel">
+<a class="btn btn-soft" style="display:inline-flex;margin:12px 0" href="learn/index.html?mode=kids">宝宝开口说 · 录音与家长评价</a>
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">亲子开口互动</h2>
+            <div class="flex-row" id="kids-phrase-tabs"></div>
+          </div>
+          <div id="kids-phrase-list"></div>
+        </div>
+      </section>
+    </div><!-- /#kids-workspace -->
+  </main>
+
+  <!-- 弹窗 1：家庭成员切换与新建 -->
+  <div class="modal-backdrop" id="user-modal">
+    <div class="modal-sheet">
+      <div class="card-head">
+        <h2 class="card-title">切换家庭成员</h2>
+        <button type="button" class="btn btn-sm" id="btn-close-users">关闭</button>
+      </div>
+      <div class="user-list-grid" id="user-list-grid"></div>
+      <div class="flex-row mb-12">
+        <button type="button" class="btn btn-soft btn-sm" id="btn-users-open-settings">打开设置与提醒</button>
+      </div>
+      <hr style="border:none; border-top:1px solid var(--line); margin:14px 0;" />
+      <h3 style="margin:0 0 10px; font-size:15px; font-weight:700;">新建成员</h3>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <input type="text" id="new-user-name" class="input-field" placeholder="输入成员名字（如：爷爷、奶奶）" maxlength="16" />
+        <select id="new-user-age" class="input-field">
+          <option value="adult:dad">成人（默认海苔绿）</option>
+          <option value="adult:mom">成人（柔和暖纸风）</option>
+          <option value="kids:nori">幼儿 3-4岁（剑桥启蒙）</option>
+        </select>
+        <button type="button" class="btn btn-primary" id="btn-create-user">确认创建</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 2：设置与工具 -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal-sheet">
+      <div class="card-head">
+        <h2 class="card-title">设置与工具</h2>
+        <button type="button" class="btn btn-sm" id="btn-close-settings">关闭</button>
+      </div>
+      <div class="flex-row mb-12" style="justify-content:space-between;">
+        <span class="text-muted">云端同步</span>
+        <button type="button" class="tag-pill ok" id="db-sync-pill" style="border:none; cursor:pointer;">同步中...</button>
+      </div>
+      <div class="flex-row mb-12">
+        <button type="button" class="btn btn-sm" id="btn-toggle-dark">暗黑模式</button>
+        <button type="button" class="btn btn-sm" id="btn-toggle-stealth">半透明隐身</button>
+        <button type="button" class="btn btn-sm" id="btn-open-mini">桌面小窗</button>
+        <a class="btn btn-sm" href="cheatsheet.html" target="_blank" style="text-decoration:none;">语法速查图</a>
+      </div>
+      <hr style="border:none; border-top:1px solid var(--line); margin:14px 0;" />
+      <div class="flex-row mb-12" style="justify-content:space-between;">
+        <span style="font-weight:700; font-size:14px;">每日学习提醒</span>
+        <span class="tag-pill" id="reminder-status">未开启</span>
+      </div>
+      <div class="flex-row mb-12">
+        <input type="time" id="reminder-time" class="input-field" style="max-width:130px;" value="20:30" />
+        <button type="button" class="btn btn-primary btn-sm" id="btn-save-reminder">保存提醒</button>
+        <button type="button" class="btn btn-sm" id="btn-test-reminder">预览提醒</button>
+      </div>
+      <hr style="border:none; border-top:1px solid var(--line); margin:14px 0;" />
+      <div class="flex-row" style="justify-content:space-between;">
+        <button type="button" class="btn btn-sm" id="btn-export-json">导出进度备份</button>
+        <button type="button" class="btn btn-danger btn-sm" id="btn-reset-demo">重置当前成员进度</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 3：故事选篇抽屉（收纳周次与30篇长目录） -->
+  <div class="modal-backdrop" id="article-picker-modal">
+    <div class="modal-sheet">
+      <div class="card-head">
+        <h2 class="card-title">选择故事篇目</h2>
+        <button type="button" class="btn btn-sm" id="btn-close-picker">关闭</button>
+      </div>
+      <div class="sub-nav" id="article-week-tabs"></div>
+      <div class="picker-grid" id="article-picker-list"></div>
+    </div>
+  </div>
+
+  <!-- 弹窗 4：导入自定义文章 -->
+  <div class="modal-backdrop" id="import-article-modal">
+    <div class="modal-sheet">
+      <div class="card-head">
+        <h2 class="card-title">导入英文文章</h2>
+        <button type="button" class="btn btn-sm" id="btn-close-import">关闭</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <input type="text" id="import-title" class="input-field" style="max-width:100%;" placeholder="输入文章标题" maxlength="40" />
+        <textarea id="import-en" class="input-field" rows="4" style="max-width:100%;" placeholder="粘贴英文正文（按标点自动拆句）"></textarea>
+        <textarea id="import-cn" class="input-field" rows="2" style="max-width:100%;" placeholder="可选：粘贴中文翻译"></textarea>
+        <div class="flex-row" style="justify-content:flex-end;">
+          <button type="button" class="btn" id="btn-cancel-import">取消</button>
+          <button type="button" class="btn btn-primary" id="btn-save-import">确认导入</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 5：每日学习提醒 -->
+  <div class="modal-backdrop" id="force-reminder-modal">
+    <div class="modal-sheet" style="text-align:center;">
+      <h2 class="card-title" style="justify-content:center; margin-bottom:8px;">今天的学习时间到了</h2>
+      <p class="text-muted" id="modal-reminder-text" style="margin:0 0 16px;">花 10 分钟完成今天的练习吧。</p>
+      <div class="flex-row" style="justify-content:center;">
+        <button type="button" class="btn" id="btn-modal-dismiss">稍后再学</button>
+        <button type="button" class="btn btn-primary" id="btn-modal-go-today">去开始练习</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 6：宝宝护眼休息提醒 -->
+  <div class="modal-backdrop" id="kids-rest-modal">
+    <div class="modal-sheet" style="text-align:center;">
+      <h2 class="card-title" style="justify-content:center; margin-bottom:8px;">小海苔，眼睛休息时间到啦</h2>
+      <p class="text-muted" style="margin:0 0 16px;">今天学得太棒了！去看看远处、喝口水，保护亮晶晶的小眼睛吧。</p>
+      <div class="flex-row" style="justify-content:center;">
+        <button type="button" class="btn" id="btn-kids-rest-more">再玩 5 分钟</button>
+        <button type="button" class="btn btn-primary" id="btn-kids-rest-ok">好的，去休息</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 7：全站通用录音跟读与原音对比弹窗 -->
+  <div class="modal-backdrop" id="shadow-rec-modal">
+    <div class="modal-sheet">
+      <div class="card-head" style="margin-bottom:10px;">
+        <h2 class="card-title">🎙️ 跟读录音 · 听出差异</h2>
+        <button type="button" class="btn btn-sm" id="btn-close-shadow">关闭</button>
+      </div>
+      <div class="shadow-target-box">
+        <div class="shadow-target-en" id="shadow-target-en">coffee</div>
+        <div class="text-muted" id="shadow-target-cn">咖啡</div>
+        <div class="flex-row mt-8" style="justify-content:center;">
+          <button type="button" class="btn btn-soft btn-sm" id="btn-shadow-orig">▶ 原速原音</button>
+          <button type="button" class="btn btn-sm" id="btn-shadow-slow">🐢 慢速原音</button>
+        </div>
+      </div>
+
+      <div class="rec-status-card" id="shadow-rec-card" style="margin:12px 0;">
+        <div class="rec-status-head">
+          <span class="rec-dot"></span>
+          <span class="rec-state-text" id="shadow-rec-state">准备跟读录音</span>
+          <span class="rec-divider">|</span>
+          <span class="rec-timer" id="shadow-rec-timer">00:00</span>
+        </div>
+        <div class="rec-waveform" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div id="shadow-audio-wrap" style="margin-top:10px; display:none;">
+          <audio id="shadow-audio-player" controls style="width:100%; height:40px;"></audio>
+        </div>
+        <p class="rec-hint-msg" id="shadow-rec-hint"></p>
+      </div>
+
+      <button type="button" class="cta-primary-pill" id="btn-shadow-toggle">🎙️ 开始录音</button>
+
+      <div class="shadow-compare-row" id="shadow-compare-row" style="display:none;">
+        <button type="button" class="btn btn-soft" id="btn-shadow-play-mine">🔊 听我的录音</button>
+        <button type="button" class="btn btn-primary" id="btn-shadow-ab">🔄 先原音再听我</button>
+      </div>
+      <div class="flex-row mt-12" style="justify-content:space-between;">
+        <button type="button" class="btn btn-sm" id="btn-shadow-retry" style="display:none;">🔁 重录</button>
+        <button type="button" class="btn btn-soft btn-sm" id="btn-shadow-done" style="margin-left:auto;">✓ 读完收起</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 8：2090 词书主题、学习模式与复习队列筛选抽屉 -->
+  <div class="modal-backdrop" id="wordbook-modal">
+    <div class="modal-sheet">
+      <div class="card-head" style="margin-bottom:10px;">
+        <h2 class="card-title">📚 词书与练习模式（2090 词）</h2>
+        <button type="button" class="btn btn-sm" id="btn-close-wordbook">完成</button>
+      </div>
+      <div class="text-muted" style="margin-bottom:6px; font-weight:700;">1. 练习模式</div>
+      <div class="seg-grid-4 mb-12">
+        <button type="button" class="btn btn-primary btn-sm" id="mode-flashcard">闪卡</button>
+        <button type="button" class="btn btn-sm" id="mode-dictation">默写</button>
+        <button type="button" class="btn btn-sm" id="mode-match">消消乐</button>
+        <button type="button" class="btn btn-sm" id="mode-story">填空</button>
+      </div>
+      <div class="text-muted" style="margin-bottom:6px; font-weight:700;">2. 复习队列</div>
+      <div class="seg-grid-3 mb-12" id="word-filter-row">
+        <button type="button" class="btn btn-sm" data-wfilter="all">全部词库</button>
+        <button type="button" class="btn btn-sm" data-wfilter="due">旧词(<span id="wf-due-cnt">0</span>)</button>
+        <button type="button" class="btn btn-sm" data-wfilter="new">新词(<span id="wf-new-cnt">0</span>)</button>
+      </div>
+      <div class="text-muted" style="margin-bottom:6px; font-weight:700;">3. 按主题选词书（15 大高频分类）</div>
+      <div class="picker-grid" id="wordbook-topic-list"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="stories30.js"></script>
+  <script src="kids_cambridge.js"></script>
+  <script src="data.js"></script>
+  <script src="vocab_2000.js"></script>
+  <script src="us_travel_scenarios.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
