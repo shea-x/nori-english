@@ -4,7 +4,7 @@
 /* 统一防双击/双指缩放 + 回主页胶囊 + 防按钮截断 + 徽标避让 */
 *{touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent}
 html,body{-webkit-text-size-adjust:100%;touch-action:pan-x pan-y;overscroll-behavior:none}
-main{padding-bottom:calc(116px + env(safe-area-inset-bottom))!important}
+main{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
 .bar-left{display:inline-flex;align-items:center;gap:10px;min-width:0}
 .brand-mini{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:16px;white-space:nowrap}
 .brand-mini img{width:30px;height:30px;object-fit:contain}
