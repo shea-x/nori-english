@@ -2948,6 +2948,13 @@
     document.addEventListener('touchmove', (e) => {
       if ((e.touches && e.touches.length > 1) || (typeof e.scale === 'number' && e.scale !== 1)) {
         e.preventDefault();
+        return;
+      }
+      // 当页面本身一屏已装满无需滚动时，阻止 iOS Safari/PWA 橡皮筋上下回弹晃动
+      const target = e.target;
+      const inScrollable = target && target.closest && target.closest('.modal-sheet, .chat-box, .picker-grid, .sub-nav, textarea');
+      if (!inScrollable && document.documentElement.scrollHeight <= window.innerHeight + 2) {
+        e.preventDefault();
       }
     }, { passive: false });
 

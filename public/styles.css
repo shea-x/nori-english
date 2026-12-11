@@ -1823,11 +1823,33 @@ body.theme-dark .shadow-target-box {
   .story-paper-en { font-size: 19px; }
 }
 
-@media (max-height: 660px) {
+@media (max-height: 780px) {
+  .brand-bar { padding: 8px 16px 4px; }
+  .top-nav { padding: 2px 10px 6px; }
+  .top-nav-btn { min-height: 38px; padding: 4px 6px 6px; font-size: 16px; }
+  .home-hero-band { margin: 0 -20px 8px; }
+  .home-hero-img { max-height: 24dvh; }
+  .today-task-section { padding: 0 0 10px; }
+  .today-task-heading { font-size: 25px; margin-bottom: 10px; }
+  .cta-primary-pill { min-height: 46px; font-size: 17px; }
+  .free-practice-section { padding: 2px 0 8px; }
+  .section-heading { font-size: 17px; margin-bottom: 6px; }
+  .free-item { padding: 8px 4px 6px; gap: 4px; }
+  .free-item-img { width: 58px; height: 54px; }
+  .free-item-label { font-size: 14px; }
+  .home-more-drawer { margin-top: 4px; padding-top: 8px; }
+  .home-more-summary { padding: 8px 12px; font-size: 13px; }
+  .subpage-header { margin: 2px 0 4px; }
+  .subpage-progress-track { margin-bottom: 8px; height: 8px; }
+  .word-peek-img { max-height: 11dvh; }
+  .paper-flashcard { padding: 10px 14px 12px; }
+  .word-prop-img { width: 88px; height: 74px; }
+  .word-big { font-size: 32px; }
+  .word-phonetic-row { margin: 8px 0 4px; }
+  .remember-prompt { margin: 8px 0 8px; font-size: 16px; }
+  .rate-pill-btn { min-height: 46px; font-size: 16px; }
   .scene-banner-img { max-height: 150px; }
   .story-banner-img { max-height: 145px; }
-  .word-peek-img { max-height: 108px; }
-  .word-prop-img { width: 112px; height: 92px; }
 }
 
 @media (max-height: 460px) and (orientation: landscape) {
